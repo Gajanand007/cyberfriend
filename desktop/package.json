@@ -1,0 +1,58 @@
+{
+  "name": "cyberfriend",
+  "productName": "Cyberfriend",
+  "version": "1.0.1",
+  "description": "Practice and investigation tools for SOC analysts",
+  "author": "Cyberfriend contributors",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "prestart": "node copy-app.js",
+    "start": "electron .",
+    "prebuild": "node copy-app.js",
+    "build": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.cyberfriend.desktop",
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**/*"
+    ],
+    "electronLanguages": [
+      "en-US"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": "nsis"
+    },
+    "publish": null,
+    "nsis": {
+      "include": "build/installer.nsh",
+      "differentialPackage": false,
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Cyberfriend",
+      "runAfterFinish": true,
+      "artifactName": "Cyberfriend-Setup-${version}.${ext}"
+    },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    },
+    "copyright": "Cyberfriend contributors"
+  },
+  "license": "MIT"
+}
