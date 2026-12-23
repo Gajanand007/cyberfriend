@@ -4,28 +4,32 @@ Practice and investigation tools for SOC analysts. It runs on your own computer,
 
 ![Raw logs: finds the fields and writes the Splunk rex](docs/raw-logs.png)
 
-## Windows app
+## Windows: install the app
 
-1. Open the [latest release](../../releases/latest) and download `Cyberfriend-Setup-1.0.1.exe`.
-2. Double-click it. It installs without admin rights and opens in its own window.
-3. Windows may warn you, because the installer is not signed. Choose "More info", then "Run anyway". The release page shows a SHA-256 value, so you can check the file first.
+**[Download the Windows app (.exe)](../../releases/latest)**
 
-It was tested in Wine, a Windows test environment on Linux, and not yet on many real Windows computers. If it does not open, please report it under Issues, or use the browser version.
+1. On the page that opens, click `Cyberfriend-Setup-1.0.1.exe` under **Assets**.
+2. Double-click the downloaded file. It installs without admin rights and opens in its own window.
+3. Next time, use the **Cyberfriend** icon on your desktop.
 
-On a work computer, ask your IT team before you install it.
+Windows may warn you, because the installer is not signed. Choose "More info", then "Run anyway". The release page shows a SHA-256 value, so you can check the file first.
 
-## Browser version (Windows, Mac and Linux)
+It was tested in Wine, a Windows test environment on Linux, and not yet on many real Windows computers. If it does not open, please report it under Issues, or use the way below. On a work computer, ask your IT team before you install it.
 
-1. Download `cyberfriend.zip` from [Releases](../../releases/latest), or choose **Code**, **Download ZIP** at the top of this page. Unzip it. Do not run it from inside the zip.
-2. Windows: double-click `start.bat`. If Windows shows a warning, choose "More info", then "Run anyway".
-   Mac or Linux: open a terminal in this folder and run `sh start.sh`.
-3. Your browser opens http://localhost:8765. Keep the black window open while you use the app.
+## Windows: use it without installing
 
-To stop, press Ctrl+C in that window or close it.
+1. Choose **Code**, then **Download ZIP** at the top of this page.
+2. Right-click the ZIP file and choose **Extract All**.
+3. Open the new folder and double-click **Open-Cyberfriend-Windows**. If Windows shows a warning, choose "More info", then "Run anyway".
 
-No Python on your computer? Double-click `index.html` instead. Everything works the same way. If you want localhost, install Python from https://www.python.org/downloads/.
+The app opens in its own window, with the help of Microsoft Edge or Chrome. You need no Python and no internet. If you move the folder, the app may not find your saved work, so make a backup on the Library page first.
 
-Your progress and library belong to the address you open. If you change between `index.html` and localhost, use "Download a backup" and "Load a backup" on the Library page.
+## Mac and Linux
+
+1. Choose **Code**, then **Download ZIP**, and unzip it.
+2. Open `index.html` in your browser. Or, with Python 3, run `sh mac-linux/start.sh` in a terminal and use http://localhost:8765.
+
+Your progress and library belong to the address you open, so keep using the same way.
 
 To move your work between versions, use Library, "Download a backup", and then "Load a backup" in the other one.
 
@@ -74,7 +78,8 @@ The app is plain JavaScript with no build step. `node tests/run.js` runs the che
 
 - `index.html`, `css`, `js`: the app
 - `js/core`: the logic, with no page code. `js/ui`: the pages. `js/data`: rules, guides and challenges
-- `desktop`: the Windows window, made with Electron. It blocks all network traffic from the app
+- `mac-linux`: starts the app at a localhost address
+- `desktop`: the Windows app, made with Electron. It blocks all network traffic from the app
 
 To build the installer:
 

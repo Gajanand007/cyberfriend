@@ -31,7 +31,7 @@ def main():
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--no-browser", action="store_true", help="do not open the browser")
     args = parser.parse_args()
-    folder = str(Path(__file__).resolve().parent)
+    folder = str(Path(__file__).resolve().parent.parent)
     try:
         server = http.server.ThreadingHTTPServer(("127.0.0.1", args.port), functools.partial(Handler, directory=folder))
     except OSError:
