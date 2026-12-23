@@ -16,7 +16,7 @@ On a work computer, ask your IT team before you install it.
 
 ## Browser version (Windows, Mac and Linux)
 
-1. Download `cyberfriend.zip` from Releases and unzip it. Do not run it from inside the zip.
+1. Download `cyberfriend.zip` from [Releases](../../releases/latest), or choose **Code**, **Download ZIP** at the top of this page. Unzip it. Do not run it from inside the zip.
 2. Windows: double-click `start.bat`. If Windows shows a warning, choose "More info", then "Run anyway".
    Mac or Linux: open a terminal in this folder and run `sh start.sh`.
 3. Your browser opens http://localhost:8765. Keep the black window open while you use the app.
