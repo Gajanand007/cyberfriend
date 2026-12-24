@@ -48,6 +48,7 @@ CF.TASKS.forEach(k => Object.entries(k.code).forEach(([l, c]) => t(`task ${k.id}
 CF.REGEX_LIB.forEach(r => t('regex ' + r.n, () => { CF.matchSync(r.p, '', 'x'); assert(CF.explainRegex(r.p).length); assert.equal(CF.explainRegex(r.p).map(x => x.code).join(''), r.p); }));
 t('good files pass the checker', () => CF.EXAMPLES.filter(x => x.lang === 'sigma').forEach(x => { const c = CF.checkFormat(x.text); assert(c.ok, JSON.stringify(c)); }));
 require('./soc.js')(CF, t, assert);
+require('./malware.js')(CF, t, assert);
 (async () => {
   for (const p of CF.PRACTICE.filter(p => p.kind === 'decode')) await at('practice ' + p.id, async () => { const r = await CF.peel(p.text); assert(p.answer.includes(r.final), r.final); });
   const c = require('crypto');

@@ -130,3 +130,9 @@ details summary { cursor: pointer; color: var(--brand); padding: 4px 0; } detail
 td input[type=text] { min-width: 150px; }
 @media (max-width: 600px) { .grid2 { grid-template-columns: 1fr; } }
 td.tight, th.tight { width: 1%; }
+
+/* malware */
+.stack.wide { gap: 18px; }
+.chain { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; } .chain code { background: var(--panel); border: 1px solid var(--line); border-radius: 7px; padding: 8px 12px; overflow-wrap: anywhere; } .chain .high { border-color: var(--bad); color: var(--bad); } .chain .medium { border-color: var(--mark); }
+.stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; } .stages span { border: 1px solid var(--line); border-radius: 7px; padding: 8px 4px; text-align: center; font-size: 13px; color: var(--dim); } .stages .on { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); font-weight: 650; } .stages .gap { border: 1px dashed var(--mark); }
+.guess { display: grid; gap: 4px; } label.see { display: flex; gap: 8px; align-items: flex-start; padding: 5px 0; } label.see input { margin-top: 4px; flex: none; }

@@ -8,7 +8,7 @@ Practice and investigation tools for SOC analysts. It runs on your own computer,
 
 **[Download the Windows app (.exe)](../../releases/latest)**
 
-1. On the page that opens, click `Cyberfriend-Setup-1.0.1.exe` under **Assets**.
+1. On the page that opens, click the file that starts with `Cyberfriend-Setup` under **Assets**.
 2. Double-click the downloaded file. It installs without admin rights and opens in its own window.
 3. Next time, use the **Cyberfriend** icon on your desktop.
 
@@ -44,6 +44,12 @@ To move your work between versions, use Library, "Download a backup", and then "
   - Timeline: puts lines from different logs in time order
   - Alert guides: 16 common alerts, step by step, with Splunk searches
   - Incident note: ticket note, escalation, closing note and shift handover
+- **Malware:** help when you suspect malware
+  - Process check: finds a strange parent, folder, name or command, and decodes hidden PowerShell
+  - What did you see?: suggests the type of malware and what to look for next
+  - Hiding places: where malware survives a restart, with events and searches
+  - Who else has it?: Splunk searches for the same file, hash, domain or address
+  - Stop and clean: checklists for ransomware, password stealers, remote control and web shells
 - **Toolkit:** regex, decoders, hashes, and a tool that hides sensitive details
 - **Scripts:** explains and checks PowerShell, Python, Bash, Perl and Batch, and builds common scripts
 - **YAML / XML:** checks Sigma rules, Wazuh rules and Sysmon configs
@@ -57,6 +63,7 @@ To move your work between versions, use Library, "Download a backup", and then "
 - Links to VirusTotal, AbuseIPDB and urlscan.io send nothing until you click them. Then they send only the site name or IP address.
 - The incident note, your log names and your company's domains are saved on this computer. "Download a backup" keeps them together with the library and practice progress. The file is plain text, so treat it like your notes.
 - The Splunk search in Raw logs is a small copy of Splunk. It tells you when it does not know a command.
+- The Malware page gives hints from known signs, not proof. It never opens or runs a file.
 - The script checker knows common warning signs. It cannot prove that a script is safe.
 - Practice answers run in a closed box, with pretend files. Nothing runs on your computer. The first Python check takes a few seconds.
 - PowerShell practice uses a small copy of PowerShell written for this app. If it does not know a command, it says the answer could not be checked. It does not call it wrong.
@@ -67,6 +74,10 @@ To move your work between versions, use Library, "Download a backup", and then "
 | Convert a rule | Alert guide list |
 |---|---|
 | ![Convert](docs/convert.png) | ![Alert guides](docs/alert-guide.png) |
+
+| Malware: process check | Malware: what did you see? |
+|---|---|
+| ![Process check](docs/malware-process.png) | ![Signs of malware](docs/malware-signs.png) |
 
 | Practice | Timeline |
 |---|---|
