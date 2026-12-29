@@ -2,13 +2,15 @@
 
 Practice and investigation tools for SOC analysts. It runs on your own computer, with no account and no internet connection. What you paste into it stays on your computer.
 
+**New here? Read the [user guide](docs/USER-GUIDE.md).** It shows how to start the app, a first case in 10 minutes, and what each page is for.
+
 ![Raw logs: finds the fields and writes the Splunk rex](docs/raw-logs.png)
 
 ## Windows: install the app
 
 **[Download the Windows app (.exe)](../../releases/latest)**
 
-1. On the page that opens, click the file that starts with `Cyberfriend-Setup` under **Assets**.
+1. On the page that opens, click the file that starts with `Cyberfriend-Setup` under **Assets**. If no file is listed yet, use the app without installing, as shown below.
 2. Double-click the downloaded file. It installs without admin rights and opens in its own window.
 3. Next time, use the **Cyberfriend** icon on your desktop.
 
