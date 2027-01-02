@@ -77,7 +77,7 @@
 
   UI.pages.toolkit = (main, sub) => {
     const T = { regex: ['Regex', regex], decode: ['Decoders', decode], hash: ['Hashes', hash], mask: ['Mask and collect', mask] }; if (!T[sub]) sub = 'regex';
-    const box = h('div', { class: 'stack', style: 'gap:18px' });
+    const box = h('div', { class: 'stack wide' });
     set(main, UI.head('Toolkit', 'Small everyday tools. Everything stays on this computer.'), UI.tabs(Object.entries(T).map(([k, v]) => [k, v[0]]), sub, k => { location.hash = '#toolkit/' + k; }, 'Tools'), box); T[sub][1](box);
   };
 })(globalThis);

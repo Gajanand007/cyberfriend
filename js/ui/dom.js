@@ -26,6 +26,7 @@
   UI.field = (label, el) => h('label', { class: 'field' }, label, el);
   UI.select = (opts, value, onchange) => h('select', { value, onchange: e => onchange && onchange(e.target.value) }, opts.map(([v, t]) => h('option', { value: v, selected: v === value }, t)));
   UI.msg = (kind, title, text) => h('div', { class: 'msg ' + kind }, title && h('strong', {}, title), text && h('p', {}, text));
+  UI.verdict = (kind, title, text) => UI.msg(kind + ' verdict', title, text);
   UI.debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms || 250); }; };
   /* tab strip with arrow keys */
   UI.tabs = (items, cur, pick, label) => {

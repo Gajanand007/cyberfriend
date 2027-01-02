@@ -6,7 +6,7 @@
   /* ---------- event IDs ---------- */
   const e = { q: '', log: '' };
   T.events = (box, id) => {
-    if (id) e.q = decodeURIComponent(id); const out = h('div', { class: 'stack', style: 'gap:18px' });
+    if (id) e.q = decodeURIComponent(id); const out = h('div', { class: 'stack wide' });
     const card = (x) => h('section', { class: 'panel' }, h('div', { class: 'row' }, h('h2', {}, `${x.id}: ${x.name}`), h('span', { class: 'pill' }, x.log), watch(x.watch)), h('p', {}, x.why), UI.table(null, [['Fields to read', h('span', { class: 'mono' }, x.fields)], ['Normal reasons', x.normal]]), h('details', {}, h('summary', {}, 'Splunk search'), h('div', { class: 'stack' }, UI.code(x.spl))));
     const draw = () => {
       const l = CF.findEvents(e.q, e.log), q = e.q.trim().toLowerCase(), one = l.length <= 5 && q, hit = (rows) => rows.filter(r => !q || r.join(' ').toLowerCase().includes(q) || /logon|sign-?in|type|code|status/.test(q)), codes = hit(CF.FAIL_CODES), types = hit(CF.LOGON_TYPES).filter(r => !/^\d+$/.test(q) || r[0] === q);
