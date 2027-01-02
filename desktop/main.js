@@ -3,7 +3,7 @@ const { app, BrowserWindow, Menu, ipcMain, protocol, session, shell, nativeTheme
 const fs = require('fs'), path = require('path');
 
 const ROOT = path.join(__dirname, 'app'), HOME = 'app://cyberfriend/index.html';
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.txt': 'text/plain; charset=utf-8' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.woff2': 'font/woff2' };
 const CSP = "default-src 'none'; script-src 'self' blob: 'unsafe-eval'; worker-src blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src data: blob:; base-uri 'none'; form-action 'none'; frame-src 'none'";
 
 protocol.registerSchemesAsPrivileged([{ scheme: 'app', privileges: { standard: true, secure: true } }]);
@@ -35,7 +35,7 @@ function open() {
   const seen = Number.isFinite(s.x) && screen.getAllDisplays().some(({ workArea: a }) => s.x < a.x + a.width - 80 && s.x + s.width > a.x + 80 && s.y >= a.y - 10 && s.y < a.y + a.height - 80);
   win = new BrowserWindow({
     width: s.width || 1280, height: s.height || 860, ...(seen ? { x: s.x, y: s.y } : {}), minWidth: 420, minHeight: 480, title: 'Cyberfriend', show: false, autoHideMenuBar: true,
-    backgroundColor: nativeTheme.shouldUseDarkColors ? '#0f1816' : '#edf1f0',
+    backgroundColor: nativeTheme.shouldUseDarkColors ? '#0b1411' : '#eaf0ed',
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, nodeIntegration: false, webviewTag: false, spellcheck: false }
   });
   const web = win.webContents;

@@ -6,7 +6,7 @@
   UI.openFormat = (text) => { fst.text = text; };
 
   function explain(box) {
-    const out = h('div', { class: 'stack', style: 'gap:18px' }), info = h('span', { class: 'small dim' });
+    const out = h('div', { class: 'stack wide' }), info = h('span', { class: 'small dim' });
     const run = () => {
       const t = st.text, lang = st.lang === 'auto' ? CF.detectScript(t) : st.lang; info.textContent = lang ? 'Reading this as ' + CF.SCRIPT_LANGS[lang] : '';
       if (!t.trim()) return set(out); if (!lang) return set(out, UI.msg('warn', 'The language could not be detected.', 'Choose it from the list.'));
@@ -33,7 +33,7 @@
 
   UI.pages.scripts = (main, sub) => {
     const T = { explain: ['Explain a script', explain], build: ['Build a script', build], compare: ['Compare languages', compare] }; if (!T[sub]) sub = 'explain';
-    const box = h('div', { class: 'stack', style: 'gap:18px' });
+    const box = h('div', { class: 'stack wide' });
     set(main, UI.head('Scripts', 'Read, check and build PowerShell, Python, Bash and Perl. Batch files can be read too.'), UI.tabs(Object.entries(T).map(([k, v]) => [k, v[0]]), sub, k => { location.hash = '#scripts/' + k; }, 'Script tools'), box); T[sub][1](box);
   };
 

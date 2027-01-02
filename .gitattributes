@@ -2,4 +2,5 @@
 *.bat text eol=crlf
 *.png binary
 *.ico binary
+*.woff2 binary
 js/lib/** -text linguist-vendored

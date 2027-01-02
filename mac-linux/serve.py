@@ -11,12 +11,12 @@ from pathlib import Path
 class Handler(http.server.SimpleHTTPRequestHandler):
     # Windows can have the wrong type for .js in its registry, so set the types here
     extensions_map = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
-                      ".css": "text/css; charset=utf-8", ".md": "text/plain; charset=utf-8", "": "application/octet-stream"}
+                      ".css": "text/css; charset=utf-8", ".md": "text/plain; charset=utf-8", ".woff2": "font/woff2", "": "application/octet-stream"}
 
     def end_headers(self):
         # The page may not contact any other server
         self.send_header("Content-Security-Policy",
-                         "default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src data:; "
+                         "default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src data:; font-src 'self'; "
                          "worker-src blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Cache-Control", "no-cache")
